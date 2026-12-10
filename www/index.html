@@ -1,11 +1,519 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SPAMZ AMZ</title>
+    <style>
+        :root {
+            --bg-dark: #0a140f;
+            --card-bg: rgba(10, 30, 20, 0.7);
+            --primary: #00ff66;
+            --primary-glow: rgba(0, 255, 102, 0.4);
+            --secondary: #00b347;
+            --accent: #1aff8c;
+            --text-main: #e6fff0;
+            --text-muted: #8ca699;
+            --danger: #ff3333;
+            --danger-glow: rgba(255, 51, 51, 0.4);
+            --border: rgba(0, 255, 102, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 102, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 179, 71, 0.05) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 20px rgba(0, 255, 102, 0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .safety-notice {
+            background: rgba(255, 153, 0, 0.1);
+            border: 1px solid rgba(255, 153, 0, 0.3);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            color: #ffcc66;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .card-3d {
+            background: rgba(5, 15, 10, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 
+                0 8px 16px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transform-style: preserve-3d;
+            transition: all 0.3s ease;
+        }
+
+        .card-3d:hover {
+            border-color: rgba(0, 255, 102, 0.4);
+            box-shadow: 
+                0 12px 20px rgba(0, 0, 0, 0.4),
+                0 0 15px rgba(0, 255, 102, 0.15);
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            background: rgba(2, 10, 5, 0.8);
+            border: 1px solid rgba(0, 255, 102, 0.2);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row > div {
+            flex: 1;
+        }
+
+        .ai-tools {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-ai {
+            background: rgba(0, 255, 102, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            font-size: 11px;
+            flex: 1;
+        }
+
+        .btn-ai:hover {
+            background: rgba(0, 255, 102, 0.2);
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-start {
+            flex: 2;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: #000;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 14px;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--primary-glow);
+        }
+
+        .btn-start:active {
+            transform: translateY(1px);
+        }
+
+        .btn-stop {
+            flex: 1;
+            background: linear-gradient(135deg, #b30000, var(--danger));
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 14px;
+            box-shadow: 0 4px 15px var(--danger-glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-stop:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--danger-glow);
+        }
+
+        .btn-stop:active {
+            transform: translateY(1px);
+        }
+
+        .stats-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-box {
+            background: rgba(2, 10, 5, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .history-panel {
+            margin-top: 15px;
+            max-height: 120px;
+            overflow-y: auto;
+            background: rgba(2, 10, 5, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px;
+            font-size: 11px;
+        }
+
+        .history-panel::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .history-panel::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .history-item {
+            padding: 4px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-success {
+            color: var(--primary);
+        }
+
+        .loader {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid rgba(0,255,102,0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 0.8s ease infinite;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+
+    <div class="container">
+        <header>
+            <h1>SPAMZ AMZ</h1>
+            <div class="subtitle">Secure WhatsApp Automation Panel</div>
+        </header>
+
+        <div class="safety-notice">
+            ⚠️ Batas Maks: 20 Pesan/Sesi. Gunakan dengan bijak & manual trigger via WhatsApp resmi.
+        </div>
+
+        <!-- Konfigurasi AI -->
+        <div class="card-3d">
+            <div class="section-title"><span>Gemini AI Integration</span></div>
+            <div class="input-group">
+                <label for="apiKey">Gemini API Key</label>
+                <input type="password" id="apiKey" placeholder="Masukkan API Key Anda...">
+            </div>
+        </div>
+
+        <!-- Target & Pesan -->
+        <div class="card-3d">
+            <div class="section-title"><span>Target & Pesan</span></div>
+            <div class="input-group">
+                <label for="phone">Nomor WhatsApp (dengan kode negara)</label>
+                <input type="text" id="phone" placeholder="Contoh: 6281234567890">
+            </div>
+            <div class="input-group">
+                <label for="message">Teks Pesan</label>
+                <textarea id="message" placeholder="Tulis pesan atau minta AI membuatkan..."></textarea>
+                <div class="ai-tools">
+                    <button class="btn-ai" onclick="callGemini('generate')">✨ Buat Pesan AI</button>
+                    <button class="btn-ai" onclick="callGemini('improve')">⚡ Perbaiki Teks</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pengaturan & Kontrol -->
+        <div class="card-3d">
+            <div class="section-title"><span>Pengaturan</span></div>
+            <div class="row">
+                <div class="input-group">
+                    <label for="delay">Jeda (Detik)</label>
+                    <input type="number" id="delay" value="3" min="2" max="10">
+                </div>
+                <div class="input-group">
+                    <label for="maxLimit">Batas (Maks 20)</label>
+                    <input type="number" id="maxLimit" value="5" min="1" max="20">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="action-buttons">
+            <button class="btn-start" id="startBtn" onclick="startExecution()">START</button>
+            <button class="btn-stop" id="stopBtn" onclick="stopExecution()" disabled>STOP</button>
+        </div>
+
+        <!-- Statistik -->
+        <div class="stats-panel">
+            <div class="stat-box">
+                <div class="stat-value" id="sentCount">0</div>
+                <div class="stat-label">Terkirim</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="statusText">IDLE</div>
+                <div class="stat-label">Status</div>
+            </div>
+        </div>
+
+        <!-- Riwayat -->
+        <div class="history-panel" id="historyPanel">
+            <div class="history-item"><span>Sistem siap digunakan.</span><span>--:--</span></div>
+        </div>
+    </div>
+
+    <script>
+        let isRunning = false;
+        let timer = null;
+
+        function logHistory(text, isSuccess = false) {
+            const panel = document.getElementById('historyPanel');
+            const time = new Date().toLocaleTimeString();
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            if (isSuccess) item.classList.add('history-success');
+            item.innerHTML = `<span>${text}</span><span>${time}</span>`;
+            panel.prepend(item);
+        }
+
+        async function callGemini(action) {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const msgInput = document.getElementById('message');
+            
+            if (!apiKey) {
+                alert('Masukkan Gemini API Key terlebih dahulu!');
+                return;
+            }
+
+            const prompt = action === 'generate' 
+                ? 'Buatkan satu pesan pendek yang menarik, sopan, dan jelas untuk dikirim via WhatsApp.' 
+                : `Perbaiki dan buat teks berikut menjadi lebih baik dan profesional: "${msgInput.value || 'Halo'}."`;
+
+            msgInput.value = 'Memproses AI...';
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+
+                const data = await response.json();
+                if (data.candidates && data.candidates[0].content.parts[0].text) {
+                    msgInput.value = data.candidates[0].content.parts[0].text.trim();
+                    logHistory('AI berhasil memperbarui pesan.', true);
+                } else {
+                    throw new Error('Respon AI tidak valid');
+                }
+            } catch (error) {
+                alert('Gagal menghubungi Gemini AI. Periksa API Key Anda.');
+                msgInput.value = '';
+                logHistory('Gagal memproses AI.');
+            }
+        }
+
+        async function startExecution() {
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const delay = parseInt(document.getElementById('delay').value) * 1000;
+            let maxLimit = parseInt(document.getElementById('maxLimit').value);
+
+            if (!phone || !message) {
+                alert('Nomor WhatsApp dan pesan tidak boleh kosong!');
+                return;
+            }
+
+            if (maxLimit > 20) maxLimit = 20;
+
+            isRunning = true;
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('stopBtn').disabled = false;
+            document.getElementById('statusText').innerText = 'RUNNING';
+            
+            let currentSent = 0;
+            document.getElementById('sentCount').innerText = currentSent;
+            logHistory('Sesi pengiriman dimulai.');
+
+            let i = 0;
+            function sendLoop() {
+                if (!isRunning || i >= maxLimit) {
+                    stopExecution();
+                    logHistory('Sesi pengiriman selesai/dihentikan.');
+                    return;
+                }
+
+                currentSent++;
+                document.getElementById('sentCount').innerText = currentSent;
+                
+                // Membuka WhatsApp asli
+                const encodedMessage = encodeURIComponent(message);
+                const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodedMessage}`;
+                window.open(waUrl, '_blank');
+
+                logHistory(`Pesan #${currentSent} dibuka di WA.`, true);
+
+                i++;
+                if (i < maxLimit && isRunning) {
+                    timer = setTimeout(sendLoop, delay);
+                } else {
+                    setTimeout(stopExecution, 1000);
+                }
+            }
+
+            sendLoop();
+        }
+
+        function stopExecution() {
+            isRunning = false;
+            clearTimeout(timer);
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            document.getElementById('statusText').innerText = 'IDLE';
+        }
+    </script>
 </body>
 </html>
